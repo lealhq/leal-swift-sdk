@@ -1,1 +1,1 @@
-public let sdkVersion = "0.0.34"
+public let sdkVersion = "0.0.35"
