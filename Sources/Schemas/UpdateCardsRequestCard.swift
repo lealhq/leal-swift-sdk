@@ -19,6 +19,8 @@ public struct UpdateCardsRequestCard: Codable, Hashable, Sendable {
     public let initialStamps: Int?
     /// Card name
     public let name: String?
+    /// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+    public let passLanguage: UpdateCardsRequestCardPassLanguage?
     /// What the wallet pass QR holds. Changing it refreshes installed passes; passes still showing the old QR keep scanning
     public let qrStyle: UpdateCardsRequestCardQrStyle?
     /// Stamps the invited friend gets (>= 0 and < stamps_required)
@@ -62,6 +64,7 @@ public struct UpdateCardsRequestCard: Codable, Hashable, Sendable {
         headerText: String? = nil,
         initialStamps: Int? = nil,
         name: String? = nil,
+        passLanguage: UpdateCardsRequestCardPassLanguage? = nil,
         qrStyle: UpdateCardsRequestCardQrStyle? = nil,
         refereeStamps: Double? = nil,
         referralsEnabled: Bool? = nil,
@@ -88,6 +91,7 @@ public struct UpdateCardsRequestCard: Codable, Hashable, Sendable {
         self.headerText = headerText
         self.initialStamps = initialStamps
         self.name = name
+        self.passLanguage = passLanguage
         self.qrStyle = qrStyle
         self.refereeStamps = refereeStamps
         self.referralsEnabled = referralsEnabled
@@ -117,6 +121,7 @@ public struct UpdateCardsRequestCard: Codable, Hashable, Sendable {
         self.headerText = try container.decodeIfPresent(String.self, forKey: .headerText)
         self.initialStamps = try container.decodeIfPresent(Int.self, forKey: .initialStamps)
         self.name = try container.decodeIfPresent(String.self, forKey: .name)
+        self.passLanguage = try container.decodeIfPresent(UpdateCardsRequestCardPassLanguage.self, forKey: .passLanguage)
         self.qrStyle = try container.decodeIfPresent(UpdateCardsRequestCardQrStyle.self, forKey: .qrStyle)
         self.refereeStamps = try container.decodeIfPresent(Double.self, forKey: .refereeStamps)
         self.referralsEnabled = try container.decodeIfPresent(Bool.self, forKey: .referralsEnabled)
@@ -147,6 +152,7 @@ public struct UpdateCardsRequestCard: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.headerText, forKey: .headerText)
         try container.encodeIfPresent(self.initialStamps, forKey: .initialStamps)
         try container.encodeIfPresent(self.name, forKey: .name)
+        try container.encodeIfPresent(self.passLanguage, forKey: .passLanguage)
         try container.encodeIfPresent(self.qrStyle, forKey: .qrStyle)
         try container.encodeIfPresent(self.refereeStamps, forKey: .refereeStamps)
         try container.encodeIfPresent(self.referralsEnabled, forKey: .referralsEnabled)
@@ -175,6 +181,7 @@ public struct UpdateCardsRequestCard: Codable, Hashable, Sendable {
         case headerText = "header_text"
         case initialStamps = "initial_stamps"
         case name
+        case passLanguage = "pass_language"
         case qrStyle = "qr_style"
         case refereeStamps = "referee_stamps"
         case referralsEnabled = "referrals_enabled"

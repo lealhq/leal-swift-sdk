@@ -28,6 +28,8 @@ public struct UpdateCardsResponse: Codable, Hashable, Sendable {
     public let initialStamps: Int
     /// Card name (e.g. 'Coffee Loyalty Card')
     public let name: String
+    /// Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+    public let passLanguage: String
     /// What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
     public let qrStyle: String
     /// Stamps the invited friend gets when the referral pays out
@@ -80,6 +82,7 @@ public struct UpdateCardsResponse: Codable, Hashable, Sendable {
         id: Int,
         initialStamps: Int,
         name: String,
+        passLanguage: String,
         qrStyle: String,
         refereeStamps: Double,
         referralsEnabled: Bool,
@@ -113,6 +116,7 @@ public struct UpdateCardsResponse: Codable, Hashable, Sendable {
         self.id = id
         self.initialStamps = initialStamps
         self.name = name
+        self.passLanguage = passLanguage
         self.qrStyle = qrStyle
         self.refereeStamps = refereeStamps
         self.referralsEnabled = referralsEnabled
@@ -149,6 +153,7 @@ public struct UpdateCardsResponse: Codable, Hashable, Sendable {
         self.id = try container.decode(Int.self, forKey: .id)
         self.initialStamps = try container.decode(Int.self, forKey: .initialStamps)
         self.name = try container.decode(String.self, forKey: .name)
+        self.passLanguage = try container.decode(String.self, forKey: .passLanguage)
         self.qrStyle = try container.decode(String.self, forKey: .qrStyle)
         self.refereeStamps = try container.decode(Double.self, forKey: .refereeStamps)
         self.referralsEnabled = try container.decode(Bool.self, forKey: .referralsEnabled)
@@ -186,6 +191,7 @@ public struct UpdateCardsResponse: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.initialStamps, forKey: .initialStamps)
         try container.encode(self.name, forKey: .name)
+        try container.encode(self.passLanguage, forKey: .passLanguage)
         try container.encode(self.qrStyle, forKey: .qrStyle)
         try container.encode(self.refereeStamps, forKey: .refereeStamps)
         try container.encode(self.referralsEnabled, forKey: .referralsEnabled)
@@ -221,6 +227,7 @@ public struct UpdateCardsResponse: Codable, Hashable, Sendable {
         case id
         case initialStamps = "initial_stamps"
         case name
+        case passLanguage = "pass_language"
         case qrStyle = "qr_style"
         case refereeStamps = "referee_stamps"
         case referralsEnabled = "referrals_enabled"
