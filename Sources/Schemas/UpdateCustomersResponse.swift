@@ -19,6 +19,8 @@ public struct UpdateCustomersResponse: Codable, Hashable, Sendable {
     public let id: Int
     /// Last name
     public let lastName: String
+    /// True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+    public let locked: Bool
     /// Free form per customer data
     public let metadata: [String: JSONValue]
     /// Phone number, unique per store
@@ -40,6 +42,7 @@ public struct UpdateCustomersResponse: Codable, Hashable, Sendable {
         firstName: String,
         id: Int,
         lastName: String,
+        locked: Bool,
         metadata: [String: JSONValue],
         phone: String,
         stampCount: Int,
@@ -55,6 +58,7 @@ public struct UpdateCustomersResponse: Codable, Hashable, Sendable {
         self.firstName = firstName
         self.id = id
         self.lastName = lastName
+        self.locked = locked
         self.metadata = metadata
         self.phone = phone
         self.stampCount = stampCount
@@ -73,6 +77,7 @@ public struct UpdateCustomersResponse: Codable, Hashable, Sendable {
         self.firstName = try container.decode(String.self, forKey: .firstName)
         self.id = try container.decode(Int.self, forKey: .id)
         self.lastName = try container.decode(String.self, forKey: .lastName)
+        self.locked = try container.decode(Bool.self, forKey: .locked)
         self.metadata = try container.decode([String: JSONValue].self, forKey: .metadata)
         self.phone = try container.decode(String.self, forKey: .phone)
         self.stampCount = try container.decode(Int.self, forKey: .stampCount)
@@ -92,6 +97,7 @@ public struct UpdateCustomersResponse: Codable, Hashable, Sendable {
         try container.encode(self.firstName, forKey: .firstName)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.lastName, forKey: .lastName)
+        try container.encode(self.locked, forKey: .locked)
         try container.encode(self.metadata, forKey: .metadata)
         try container.encode(self.phone, forKey: .phone)
         try container.encode(self.stampCount, forKey: .stampCount)
@@ -109,6 +115,7 @@ public struct UpdateCustomersResponse: Codable, Hashable, Sendable {
         case firstName = "first_name"
         case id
         case lastName = "last_name"
+        case locked
         case metadata
         case phone
         case stampCount = "stamp_count"

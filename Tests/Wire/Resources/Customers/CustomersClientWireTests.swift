@@ -64,6 +64,7 @@ import Leal
                   "first_name": "first_name",
                   "id": 1,
                   "last_name": "last_name",
+                  "locked": true,
                   "metadata": {
                     "key": "value"
                   },
@@ -93,6 +94,7 @@ import Leal
             firstName: "first_name",
             id: 1,
             lastName: "last_name",
+            locked: true,
             metadata: [
                 "key": JSONValue.string("value")
             ],
@@ -129,6 +131,7 @@ import Leal
                   "first_name": "first_name",
                   "id": 1,
                   "last_name": "last_name",
+                  "locked": true,
                   "metadata": {
                     "key": "value"
                   },
@@ -158,6 +161,7 @@ import Leal
             firstName: "first_name",
             id: 1,
             lastName: "last_name",
+            locked: true,
             metadata: [
                 "key": JSONValue.string("value")
             ],
@@ -192,6 +196,7 @@ import Leal
                   "first_name": "first_name",
                   "id": 1,
                   "last_name": "last_name",
+                  "locked": true,
                   "metadata": {
                     "key": "value"
                   },
@@ -221,6 +226,7 @@ import Leal
             firstName: "first_name",
             id: 1,
             lastName: "last_name",
+            locked: true,
             metadata: [
                 "key": JSONValue.string("value")
             ],
